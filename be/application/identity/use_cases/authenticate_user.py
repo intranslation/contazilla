@@ -19,5 +19,5 @@ def authenticate_user(db, username, password: str):
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    access_token = create_access_token(data={"sub": user.username})
+    access_token = create_access_token(data={"id": str(user.id), "sub": user.username})
     return access_token

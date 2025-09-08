@@ -12,13 +12,15 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
 def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
     payload = verify_token(token)
+    id: str = payload.get("id")
     username: str = payload.get("sub")
+    print(payload)
     if username is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid authentication credentials",
         )
-    return TokenData(username=username)
+    return TokenData(id=id, username=username)
 
 
 def get_s3_service():

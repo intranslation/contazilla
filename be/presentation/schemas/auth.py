@@ -7,6 +7,7 @@ class Token(BaseModel):
 
 
 class TokenData(BaseModel):
+    id: str | None = None
     username: str | None = None
 
 
