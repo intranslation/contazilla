@@ -2,13 +2,13 @@ import { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { 
-  FileText, 
-  Users, 
-  Settings, 
+import {
+  FileText,
+  Users,
+  Settings,
   Home,
   Shield,
-  UserCheck
+  UserCheck,
 } from "lucide-react";
 
 interface LayoutProps {
@@ -30,9 +30,9 @@ export const Layout = ({ children }: LayoutProps) => {
                 SafeSign Hub
               </span>
             </Link>
-            
+
             <nav className="flex items-center space-x-2">
-              <Button 
+              <Button
                 variant={location.pathname === "/" ? "default" : "ghost"}
                 asChild
               >
@@ -41,8 +41,8 @@ export const Layout = ({ children }: LayoutProps) => {
                   Home
                 </Link>
               </Button>
-              
-              <Button 
+
+              <Button
                 variant={location.pathname === "/admin" ? "default" : "ghost"}
                 asChild
               >
@@ -51,8 +51,8 @@ export const Layout = ({ children }: LayoutProps) => {
                   Admin Portal
                 </Link>
               </Button>
-              
-              <Button 
+
+              <Button
                 variant={location.pathname === "/client" ? "default" : "ghost"}
                 asChild
               >
@@ -61,21 +61,32 @@ export const Layout = ({ children }: LayoutProps) => {
                   Client Portal
                 </Link>
               </Button>
+
+              <Button
+                variant={location.pathname === "/auth" ? "default" : "ghost"}
+                asChild
+              >
+                <Link to="/auth">
+                  <UserCheck className="h-4 w-4 mr-2" />
+                  Sign In
+                </Link>
+              </Button>
             </nav>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">
-        {children}
-      </main>
+      <main className="flex-1">{children}</main>
 
       {/* Footer */}
       <footer className="border-t bg-card/30 mt-auto">
         <div className="container mx-auto px-4 py-8">
           <div className="text-center text-muted-foreground">
-            <p>&copy; 2024 SafeSign Hub. Professional Document Management & Digital Signatures.</p>
+            <p>
+              &copy; 2024 SafeSign Hub. Professional Document Management &
+              Digital Signatures.
+            </p>
           </div>
         </div>
       </footer>
